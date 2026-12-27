@@ -141,6 +141,22 @@ Not done yet in this mode:
 - It has **not** been run against a real Retell account. The request and signature formats follow Retell's documentation and its Python SDK, and are covered by tests.
 - The safety wording is written for the United States. Review it for any other country.
 
+## 7. Online from your own computer (ngrok, free)
+
+ngrok gives this computer a fixed public HTTPS address (your free "dev domain", such as `https://example.ngrok-free.dev`) so Retell and your browser can reach Tumi. No credit card, no cloud server.
+
+One-time setup:
+1. Install ngrok: `winget install ngrok -s msstore`
+2. Create a free account at https://dashboard.ngrok.com/signup, then run `ngrok config add-authtoken <your token>` in your own PowerShell window. Never paste the token anywhere else.
+3. Create `backend/.env` (git ignores it) with `TUMI_MODE=mock`, `TUMI_PUBLIC_URL=<your ngrok address>`, `TUMI_COOKIE_SECURE=1`, `TUMI_DEMO_PASSWORD=<a long random password>`, `TUMI_RETELL_DEFAULT_COMPANY=Northside Plumbing & Heating (Demo)` and `RETELL_API_KEY=<your Retell key>`.
+
+Every time: double-click **start-tumi.cmd** in the Tumi folder. It rebuilds the web app if needed, starts Tumi and ngrok, prints your public address and the demo sign-ins, and opens the address in your browser. Close the window to stop both (or run `start-tumi.cmd stop`). Logs are in `backend/data/logs`.
+
+Good to know:
+- Your computer must be on, awake and running the script whenever Retell calls.
+- ngrok's free plan allows 20,000 requests and 1 GB a month, and shows a one-time "You are about to visit" page in browsers: click **Visit Site** (it's remembered for 7 days). Retell's requests are not affected.
+- The database is a file in `backend/data`, so your demo calls survive restarts.
+
 ## 4. Tests
 
 ```powershell
