@@ -1,0 +1,4 @@
+# Extra packages for Live mode with Google Cloud speech.
+-r requirements.txt
+google-cloud-speech>=2.26,<3
+google-cloud-texttospeech>=2.16,<3

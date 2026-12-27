@@ -1,0 +1,12 @@
+# Tumi backend: runs end to end in Mock mode with only these.
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+sqlalchemy==2.0.36
+pydantic==2.10.3
+python-multipart==0.0.19
+httpx==0.28.1
+tzdata==2024.2
+# PostgreSQL driver (used when DATABASE_URL points at Postgres)
+psycopg[binary]==3.2.3
+# tests
+pytest==8.3.4

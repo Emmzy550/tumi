@@ -1,0 +1,36 @@
+<!-- @dsCard height=288 -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:var(--surface-100);}
+.cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--surface-100);}
+.cover svg{position:absolute;inset:0;}
+.teal{fill:var(--primary);} .deep{fill:var(--primary-hover);} .copper{fill:var(--accent);} .copper2{fill:var(--accent-hover);}
+.cut{fill:var(--surface-100);}
+.card{rx:var(--radius-card);} .sq{rx:var(--radius-sm);}
+.txt{position:absolute;left:var(--space-6);bottom:var(--space-6);max-width:440px;}
+.name{font-family:var(--font-display);font-weight:700;font-size:120px;line-height:.92;letter-spacing:-0.02em;color:var(--ink);margin:0;}
+.tag{font-family:var(--font-sans);font-size:14px;line-height:20px;color:var(--ink-muted);margin:var(--space-3) 0 0;}
+</style></head><body>
+<div class="cover">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- blocks: primary 240x264 slab, accent 128x136, primary-hover 64x112, accent-hover 48x48 (sides: space-7 multiples / space-6 steps)
+     arrangement: one tall teal slab bleeding off the top with copper satellites bleeding off the right and bottom edges, all right of x=480
+     pattern: "a literal motif (wave)" — the live-call waveform, Tumi's signature: rounded pills cut from the ground across the teal slab, like a voice speaking
+     scales: gaps space-4 (16px), pill width space-3 (12px) with rx half of it, block corners radius-card / radius-sm -->
+<rect class="teal card" x="576" y="-12" width="240" height="264"/>
+<rect class="copper card" x="832" y="-12" width="140" height="148"/>
+<rect class="deep card" x="496" y="160" width="64" height="140"/>
+<rect class="copper2 sq" x="832" y="152" width="48" height="48"/>
+<g class="cut">
+<rect x="600" y="104" width="12" height="40" rx="6"/>
+<rect x="624" y="80" width="12" height="88" rx="6"/>
+<rect x="648" y="56" width="12" height="136" rx="6"/>
+<rect x="672" y="88" width="12" height="72" rx="6"/>
+<rect x="696" y="40" width="12" height="168" rx="6"/>
+<rect x="720" y="72" width="12" height="104" rx="6"/>
+<rect x="744" y="96" width="12" height="56" rx="6"/>
+<rect x="768" y="112" width="12" height="24" rx="6"/>
+</g>
+</svg>
+<div class="txt"><p class="name">Tumi</p><p class="tag">Every customer heard in their own language, with proof of what the agent did.</p></div>
+</div>
+</body></html>

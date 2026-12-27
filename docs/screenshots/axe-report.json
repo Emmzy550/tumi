@@ -1,0 +1,182 @@
+[
+  {
+    "screen": "00-sign-in-light",
+    "violations": []
+  },
+  {
+    "screen": "00-sign-in-dark",
+    "violations": []
+  },
+  {
+    "screen": "01-today-empty-light",
+    "violations": []
+  },
+  {
+    "screen": "02-live-empty-light",
+    "violations": []
+  },
+  {
+    "screen": "03-calls-empty-light",
+    "violations": []
+  },
+  {
+    "screen": "05-handovers-empty-light",
+    "violations": []
+  },
+  {
+    "screen": "06-promises-empty-light",
+    "violations": []
+  },
+  {
+    "screen": "07-tickets-empty-light",
+    "violations": []
+  },
+  {
+    "screen": "10-training-empty-light",
+    "violations": []
+  },
+  {
+    "screen": "01-today-light",
+    "violations": []
+  },
+  {
+    "screen": "02-live-calls-light",
+    "violations": []
+  },
+  {
+    "screen": "03-call-history-light",
+    "violations": []
+  },
+  {
+    "screen": "04-call-detail-light",
+    "violations": []
+  },
+  {
+    "screen": "05-handover-queue-light",
+    "violations": []
+  },
+  {
+    "screen": "06-promises-light",
+    "violations": []
+  },
+  {
+    "screen": "07-tickets-light",
+    "violations": []
+  },
+  {
+    "screen": "08-conversation-light",
+    "violations": []
+  },
+  {
+    "screen": "09-rules-light",
+    "violations": []
+  },
+  {
+    "screen": "10-data-training-light",
+    "violations": []
+  },
+  {
+    "screen": "11-settings-integrations-light",
+    "violations": []
+  },
+  {
+    "screen": "11-settings-team-light",
+    "violations": []
+  },
+  {
+    "screen": "11-settings-data-light",
+    "violations": []
+  },
+  {
+    "screen": "12-simulator-light",
+    "violations": []
+  },
+  {
+    "screen": "08-conversation-flow-light",
+    "violations": []
+  },
+  {
+    "screen": "01-today-dark",
+    "violations": []
+  },
+  {
+    "screen": "02-live-calls-dark",
+    "violations": []
+  },
+  {
+    "screen": "03-call-history-dark",
+    "violations": []
+  },
+  {
+    "screen": "04-call-detail-dark",
+    "violations": []
+  },
+  {
+    "screen": "05-handover-queue-dark",
+    "violations": []
+  },
+  {
+    "screen": "06-promises-dark",
+    "violations": []
+  },
+  {
+    "screen": "07-tickets-dark",
+    "violations": []
+  },
+  {
+    "screen": "08-conversation-dark",
+    "violations": []
+  },
+  {
+    "screen": "09-rules-dark",
+    "violations": []
+  },
+  {
+    "screen": "10-data-training-dark",
+    "violations": []
+  },
+  {
+    "screen": "11-settings-integrations-dark",
+    "violations": []
+  },
+  {
+    "screen": "11-settings-team-dark",
+    "violations": []
+  },
+  {
+    "screen": "11-settings-data-dark",
+    "violations": []
+  },
+  {
+    "screen": "12-simulator-dark",
+    "violations": []
+  },
+  {
+    "screen": "08-conversation-flow-dark",
+    "violations": []
+  },
+  {
+    "screen": "mobile-today-light",
+    "violations": []
+  },
+  {
+    "screen": "mobile-drawer-light",
+    "violations": []
+  },
+  {
+    "screen": "mobile-call-history-light",
+    "violations": []
+  },
+  {
+    "screen": "mobile-handovers-dark",
+    "violations": []
+  },
+  {
+    "screen": "state-permission-denied-light",
+    "violations": []
+  },
+  {
+    "screen": "state-read-only-rules-light",
+    "violations": []
+  }
+]

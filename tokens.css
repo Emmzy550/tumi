@@ -1,0 +1,139 @@
+/* Tumi — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface-100: #eef2f3; /* Page background behind every screen. */
+  --surface-raised: #ffffff; /* Cards, tables, sidebar, top bar, dialogs. */
+  --surface-sunken: #e3e9eb; /* Inputs, table header row, code and ID wells, empty-state panels. */
+  --border: #d3dcdf; /* Hairline dividers and card outlines. Decorative only: never the sole edge of a control. */
+  --border-strong: #6f8389; /* Edges of inputs, checkboxes and secondary buttons (3:1 on surface-raised and surface-100). */
+  --ink: #13262b; /* Headings and body text on surface-100, surface-raised, surface-sunken and every -subtle fill. */
+  --ink-muted: #4a5d63; /* Secondary text, English translation lines, timestamps, table meta on surface-100, surface-raised and surface-sunken. */
+  --primary: #0d6b62; /* Deep teal. Primary buttons, active nav item, links, the agent's voice. Text on surface-100 and surface-raised. */
+  --primary-hover: #0a564f; /* Hover and pressed state of primary fills and links. */
+  --on-primary: #ffffff; /* Text and icons on a primary or primary-hover fill. */
+  --primary-subtle: #d9ece9; /* Agent transcript bubbles, selected table rows, active nav background. Carries ink text. */
+  --accent: #a65a24; /* Warm copper. The caller's voice, Take over button, highlights that need a human. Text on surface-100 and surface-raised. */
+  --accent-hover: #8a4a1d; /* Hover and pressed state of accent fills. */
+  --on-accent: #ffffff; /* Text and icons on an accent or accent-hover fill. */
+  --accent-subtle: #f5e6da; /* Caller transcript bubbles and the handover queue's attention rows. Carries ink text. */
+  --success: #1c6e37; /* Status only, always with a word or icon: Allowed, Kept, Resolved, Live, Connected. Text on surface-raised and success-subtle. */
+  --success-subtle: #ddf0e2; /* Background of success chips. */
+  --warning: #7f5300; /* Status only, always with a word or icon: Upcoming, Draft, Mock, low confidence. Text on surface-raised and warning-subtle. */
+  --warning-subtle: #faeccc; /* Background of warning chips and the Mock environment banner. */
+  --danger: #b3261e; /* Status only, always with a word or icon: Denied, Missed, Not connected, errors. Text on surface-raised and danger-subtle. */
+  --danger-subtle: #fbe3e1; /* Background of danger chips and error panels. */
+  --focus: #0d6b62; /* Focus ring: 2px solid, 2px offset, on every interactive element. 3:1 or better on every surface. */
+  --shadow-overlay: 0 8px 24px rgba(19,38,43,0.12); /* Menus, dialogs, the mobile nav drawer. Cards use border, not shadow. */
+}
+[data-theme="dark"] {
+  --surface-100: #0f191d;
+  --surface-raised: #16242a;
+  --surface-sunken: #0b1316;
+  --border: #263a41;
+  --border-strong: #5f7a83;
+  --ink: #e6eef0;
+  --ink-muted: #9db0b5;
+  --primary: #3fb8a8;
+  --primary-hover: #62cbbd;
+  --on-primary: #0b1316;
+  --primary-subtle: #123430;
+  --accent: #e08a4e;
+  --accent-hover: #eba374;
+  --on-accent: #0b1316;
+  --accent-subtle: #3a2415;
+  --success: #6ccb8a;
+  --success-subtle: #14321f;
+  --warning: #e8b04a;
+  --warning-subtle: #3a2c0e;
+  --danger: #f2867e;
+  --danger-subtle: #3e1a18;
+  --focus: #62cbbd;
+  --shadow-overlay: 0 8px 24px rgba(0,0,0,0.45);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap, chip padding (vertical). */
+  --space-2: 8px; /* Gap between related controls, chip padding (horizontal). */
+  --space-3: 12px; /* Bubble padding, table cell padding (vertical), gap between transcript turns. */
+  --space-4: 16px; /* Table cell padding (horizontal), form field gap. */
+  --space-5: 24px; /* Card padding, gap between cards. */
+  --space-6: 32px; /* Page gutter on desktop, gap between page sections. */
+  --space-7: 48px; /* Empty-state vertical padding, top of page title. */
+  --radius-sm: 6px; /* Inputs, buttons, chips with square ends. */
+  --radius-md: 8px; /* Menus, tooltips, nav items. */
+  --radius-card: 12px; /* Cards, tables, panels, dialogs, transcript bubbles. */
+  --radius-pill: 999px; /* Status chips, confidence chips, environment badge. */
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --text-display: 700 32px/38px var(--font-display); /* One big number or the page hero on Today. At most once per screen. */
+  --text-title: 650 24px/30px var(--font-display); /* Page titles in the top of each section. */
+  --text-heading: 600 18px/24px var(--font-display); /* Card and panel headings. */
+  --text-stat: 600 28px/32px var(--font-display); /* The figure inside a stat tile. Only real stored numbers. */
+  --text-body: 400 15px/22px var(--font-sans); /* Default text, transcript lines, form values. */
+  --text-body-sm: 400 14px/20px var(--font-sans); /* Table cells, English translation lines, secondary copy. */
+  --text-label: 500 14px/18px var(--font-sans); /* Form labels, buttons, nav items, column headers. */
+  --text-caption: 500 13px/18px var(--font-sans); /* Chips, badges, helper text under fields. */
+  --text-mono: 400 13px/18px var(--font-mono); /* IDs, unlock codes, account numbers, timestamps. Nothing else. */
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.stat {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

@@ -1,0 +1,91 @@
+{
+  "manifestVersion": 3,
+  "name": "Tumi",
+  "namespace": "Tumi",
+  "files": [
+    "components/AppShell/README.md",
+    "components/Button/README.md",
+    "components/ConfidenceChip/README.md",
+    "components/DataTable/README.md",
+    "components/EmptyState/README.md",
+    "components/EnvBadge/README.md",
+    "components/Field/README.md",
+    "components/GatewayTimeline/README.md",
+    "components/IntegrationStatus/README.md",
+    "components/StatTile/README.md",
+    "components/StatusChip/README.md",
+    "components/TranscriptBubble/README.md",
+    "components/Waveform/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "AppShell",
+      "group": "Layout",
+      "summary": "The app frame: left sidebar with the Tumi wordmark and nav, compact top bar with company name, environment badge, search and user menu."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Buttons trigger one action; label them with a verb (\"Save rule\", \"Take over\")."
+    },
+    {
+      "name": "ConfidenceChip",
+      "group": "Status",
+      "summary": "Shows speech-recognition confidence for one caller turn as \"Heard N%\"."
+    },
+    {
+      "name": "DataTable",
+      "group": "Data display",
+      "summary": "Tables for call history, promises, tickets and recordings."
+    },
+    {
+      "name": "EmptyState",
+      "group": "States",
+      "summary": "What a panel shows when it has no data yet, or failed to load."
+    },
+    {
+      "name": "EnvBadge",
+      "group": "Status",
+      "summary": "The environment badge says whether the app is on mock services or real ones; it sits in the top bar on every screen."
+    },
+    {
+      "name": "Field",
+      "group": "Forms",
+      "summary": "A labelled form input, used on Rules, Settings and filters."
+    },
+    {
+      "name": "GatewayTimeline",
+      "group": "Calls",
+      "summary": "A vertical timeline of every permission-gateway decision on a call: operation, allowed or denied, reason, time."
+    },
+    {
+      "name": "IntegrationStatus",
+      "group": "States",
+      "summary": "Connection status for Twilio, Google Cloud and the solar company's system on Settings."
+    },
+    {
+      "name": "StatTile",
+      "group": "Data display",
+      "summary": "A labelled figure on Today: calls handled, share resolved without staff, handovers, promises, tickets."
+    },
+    {
+      "name": "StatusChip",
+      "group": "Status",
+      "summary": "Status chips name the state of a promise, ticket, gateway decision or Nyanja line in a word, with colour and an icon."
+    },
+    {
+      "name": "TranscriptBubble",
+      "group": "Calls",
+      "summary": "Transcript turns: Tumi in teal bubbles on the left, the caller in copper bubbles on the right, each with the original line and its English beneath."
+    },
+    {
+      "name": "Waveform",
+      "group": "Calls",
+      "summary": "A five-bar waveform that shows who is speaking on a live call."
+    }
+  ],
+  "assetGroups": []
+}

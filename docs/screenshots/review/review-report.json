@@ -1,0 +1,238 @@
+{
+  "checks": [
+    {
+      "name": "sign-in illustration inside its panel (1366x768-light)",
+      "ok": true,
+      "detail": "svg 145,481 panel 0,768"
+    },
+    {
+      "name": "sign-in headline fully visible (1366x768-light)",
+      "ok": true,
+      "detail": "text bottom 623 / 768"
+    },
+    {
+      "name": "sidebar fits without scrolling (1366x768-light)",
+      "ok": true,
+      "detail": "content 768px in 768px"
+    },
+    {
+      "name": "no visible sidebar scrollbar (1366x768-light)",
+      "ok": true,
+      "detail": "scrollbar 0px"
+    },
+    {
+      "name": "Mock strip is one slim line (1366x768-light)",
+      "ok": true,
+      "detail": "36px"
+    },
+    {
+      "name": "Data and training: one empty state, no stat cards (1366x768-light)",
+      "ok": true,
+      "detail": "0 stat cards, 1 empty state"
+    },
+    {
+      "name": "sign-in illustration inside its panel (1920x1080-light)",
+      "ok": true,
+      "detail": "svg 301,637 panel 0,1080"
+    },
+    {
+      "name": "sign-in headline fully visible (1920x1080-light)",
+      "ok": true,
+      "detail": "text bottom 779 / 1080"
+    },
+    {
+      "name": "sidebar fits without scrolling (1920x1080-light)",
+      "ok": true,
+      "detail": "content 1080px in 1080px"
+    },
+    {
+      "name": "no visible sidebar scrollbar (1920x1080-light)",
+      "ok": true,
+      "detail": "scrollbar 0px"
+    },
+    {
+      "name": "Mock strip is one slim line (1920x1080-light)",
+      "ok": true,
+      "detail": "36px"
+    },
+    {
+      "name": "Data and training: one empty state, no stat cards (1920x1080-light)",
+      "ok": true,
+      "detail": "0 stat cards, 1 empty state"
+    },
+    {
+      "name": "sign-in illustration inside its panel (1366x768-dark)",
+      "ok": true,
+      "detail": "svg 145,481 panel 0,768"
+    },
+    {
+      "name": "sign-in headline fully visible (1366x768-dark)",
+      "ok": true,
+      "detail": "text bottom 623 / 768"
+    },
+    {
+      "name": "sidebar fits without scrolling (1366x768-dark)",
+      "ok": true,
+      "detail": "content 768px in 768px"
+    },
+    {
+      "name": "no visible sidebar scrollbar (1366x768-dark)",
+      "ok": true,
+      "detail": "scrollbar 0px"
+    },
+    {
+      "name": "Mock strip is one slim line (1366x768-dark)",
+      "ok": true,
+      "detail": "36px"
+    },
+    {
+      "name": "Data and training: one empty state, no stat cards (1366x768-dark)",
+      "ok": true,
+      "detail": "0 stat cards, 1 empty state"
+    },
+    {
+      "name": "sign-in illustration inside its panel (1920x1080-dark)",
+      "ok": true,
+      "detail": "svg 301,637 panel 0,1080"
+    },
+    {
+      "name": "sign-in headline fully visible (1920x1080-dark)",
+      "ok": true,
+      "detail": "text bottom 779 / 1080"
+    },
+    {
+      "name": "sidebar fits without scrolling (1920x1080-dark)",
+      "ok": true,
+      "detail": "content 1080px in 1080px"
+    },
+    {
+      "name": "no visible sidebar scrollbar (1920x1080-dark)",
+      "ok": true,
+      "detail": "scrollbar 0px"
+    },
+    {
+      "name": "Mock strip is one slim line (1920x1080-dark)",
+      "ok": true,
+      "detail": "36px"
+    },
+    {
+      "name": "Data and training: one empty state, no stat cards (1920x1080-dark)",
+      "ok": true,
+      "detail": "0 stat cards, 1 empty state"
+    },
+    {
+      "name": "sidebar fits in a 1366x600 browser window",
+      "ok": true,
+      "detail": "content 600px in 600px"
+    },
+    {
+      "name": "on a very short window the sidebar scrolls with a hidden scrollbar",
+      "ok": true,
+      "detail": "content 544px in 420px, scrollbar 0px"
+    },
+    {
+      "name": "keyboard focus scrolls the sidebar to the focused link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phone width: illustration hidden, form full width (light)",
+      "ok": true,
+      "detail": "form 358px"
+    },
+    {
+      "name": "phone width: illustration hidden, form full width (dark)",
+      "ok": true,
+      "detail": "form 358px"
+    },
+    {
+      "name": "upload with a consent form number is stored and listed",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "Data and training: stat cards shown once a recording exists (light)",
+      "ok": true,
+      "detail": "4 stat cards"
+    },
+    {
+      "name": "Data and training: stat cards shown once a recording exists (dark)",
+      "ok": true,
+      "detail": "4 stat cards"
+    }
+  ],
+  "axe": [
+    {
+      "screen": "sign-in-1366x768-light",
+      "violations": []
+    },
+    {
+      "screen": "today-1366x768-light",
+      "violations": []
+    },
+    {
+      "screen": "training-1366x768-light",
+      "violations": []
+    },
+    {
+      "screen": "sign-in-1920x1080-light",
+      "violations": []
+    },
+    {
+      "screen": "today-1920x1080-light",
+      "violations": []
+    },
+    {
+      "screen": "training-1920x1080-light",
+      "violations": []
+    },
+    {
+      "screen": "sign-in-1366x768-dark",
+      "violations": []
+    },
+    {
+      "screen": "today-1366x768-dark",
+      "violations": []
+    },
+    {
+      "screen": "training-1366x768-dark",
+      "violations": []
+    },
+    {
+      "screen": "sign-in-1920x1080-dark",
+      "violations": []
+    },
+    {
+      "screen": "today-1920x1080-dark",
+      "violations": []
+    },
+    {
+      "screen": "training-1920x1080-dark",
+      "violations": []
+    },
+    {
+      "screen": "sign-in-390-light",
+      "violations": []
+    },
+    {
+      "screen": "sign-in-390-dark",
+      "violations": []
+    },
+    {
+      "screen": "call-detail-light",
+      "violations": []
+    },
+    {
+      "screen": "training-uploads-light",
+      "violations": []
+    },
+    {
+      "screen": "call-detail-dark",
+      "violations": []
+    },
+    {
+      "screen": "training-uploads-dark",
+      "violations": []
+    }
+  ]
+}
