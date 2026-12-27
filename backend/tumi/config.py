@@ -23,6 +23,9 @@ class Settings:
     crm_token: str | None
     session_hours: int
     frontend_dist: Path
+    retell_api_key: str | None = None
+    retell_default_company: str | None = None
+    desk_timezone: str = "America/Chicago"
 
     @property
     def is_mock(self) -> bool:
@@ -31,6 +34,10 @@ class Settings:
     @property
     def twilio_configured(self) -> bool:
         return bool(self.twilio_account_sid and self.twilio_auth_token)
+
+    @property
+    def retell_configured(self) -> bool:
+        return bool(self.retell_api_key)
 
 
 def load_dotenv(path: Path = BACKEND_DIR / ".env") -> None:
@@ -67,4 +74,7 @@ def load_settings() -> Settings:
         crm_token=os.environ.get("TUMI_CRM_TOKEN") or None,
         session_hours=int(os.environ.get("TUMI_SESSION_HOURS", "12")),
         frontend_dist=Path(os.environ.get("TUMI_FRONTEND_DIST", BACKEND_DIR.parent / "frontend" / "dist")),
+        retell_api_key=os.environ.get("RETELL_API_KEY") or None,
+        retell_default_company=os.environ.get("TUMI_RETELL_DEFAULT_COMPANY") or None,
+        desk_timezone=os.environ.get("TUMI_DESK_TIMEZONE") or "America/Chicago",
     )

@@ -86,5 +86,23 @@ def check_crm(settings: Settings) -> dict[str, Any]:
             "steps": ["Implement HttpCRM in tumi/crm.py for your system's API."], "checked_at": _now()}
 
 
+def check_retell(settings: Settings) -> dict[str, Any]:
+    """Receptionist mode. There is no outbound check: Retell calls Tumi, and every request is signature-checked."""
+    base = {"id": "retell", "name": "Retell AI", "purpose": "English phone receptionist (voice and call handling)"}
+    public = settings.public_base_url or "https://<your-public-host>"
+    steps = [
+        "Add RETELL_API_KEY (from the Retell dashboard) to the server environment and restart.",
+        "Set TUMI_PUBLIC_URL to the public HTTPS address of this server.",
+        f"In Retell, set the agent's webhook URL to {public}/retell/webhook.",
+        f"Add the custom functions listed by `python -m tumi.receptionist.tools --base-url {public}`.",
+        "Add the Retell phone number under Settings › Phone numbers.",
+    ]
+    if not settings.retell_configured:
+        return {**base, "status": "not_connected", "steps": steps, "checked_at": _now()}
+    return {**base, "status": "connected",
+            "detail": "API key set. Requests from Retell are accepted only with a valid signature.",
+            "webhook": f"{public}/retell/webhook", "checked_at": _now()}
+
+
 def check_all(settings: Settings) -> list[dict[str, Any]]:
-    return [check_twilio(settings), check_google(settings), check_crm(settings)]
+    return [check_twilio(settings), check_google(settings), check_crm(settings), check_retell(settings)]

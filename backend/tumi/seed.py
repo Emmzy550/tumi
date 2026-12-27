@@ -64,11 +64,35 @@ def ensure_mock_demo_admin(db, settings) -> tuple[str, str] | None:
     return DEMO_ADMIN_EMAIL, password
 
 
-def print_demo_admin(email: str, password: str) -> None:
+RECEPTIONIST_DEMO_COMPANY = "Northside Plumbing & Heating (Demo)"
+RECEPTIONIST_DEMO_EMAIL = "admin@northside.test"
+
+
+def ensure_receptionist_demo(db, settings, password: str) -> str | None:
+    """Mock mode only: a demo plumbing and heating company for receptionist mode.
+
+    Shares the demo password printed at start-up. Returns the sign-in email, or None in Live mode.
+    """
+    if not settings.is_mock:
+        return None
+    user = db.scalar(select(User).where(User.email == RECEPTIONIST_DEMO_EMAIL))
+    if user is None:
+        company = (db.scalar(select(Company).where(Company.name == RECEPTIONIST_DEMO_COMPANY))
+                   or create_company(db, RECEPTIONIST_DEMO_COMPANY))
+        create_user(db, company, RECEPTIONIST_DEMO_EMAIL, "Demo Admin", "admin", password)
+    else:
+        user.password_hash = hash_password(password)
+        user.active = True
+    db.commit()
+    return RECEPTIONIST_DEMO_EMAIL
+
+
+def print_demo_admin(email: str, password: str, receptionist_email: str | None = None) -> None:
     line = "-" * 62
+    extra = f"   Receptionist demo (plumbing and heating): {receptionist_email}, same password\n" if receptionist_email else ""
     print(
         f"\n{line}\n Tumi is in Mock mode. Demo sign-in (made-up data only):\n"
-        f"   Email:    {email}\n   Password: {password}\n"
+        f"   Email:    {email}\n   Password: {password}\n{extra}"
         f" A new password is set each start. Set TUMI_DEMO_PASSWORD to keep one.\n{line}\n",
         flush=True,
     )

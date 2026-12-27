@@ -275,6 +275,28 @@ class PhoneNumber(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class RetellCall(Base):
+    """Links a Retell AI call to its Tumi call. Receptionist mode only."""
+
+    __tablename__ = "retell_calls"
+    retell_call_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    call_id: Mapped[str] = mapped_column(ForeignKey("calls.id"), unique=True)
+    company_id: Mapped[str] = mapped_column(ForeignKey("companies.id"), index=True)
+    # Kept only while the call is live, to recognise the caller. Cleared when it ends.
+    from_number: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    turn_ids: Mapped[list] = mapped_column(JSON, default=list)  # transcript index -> Turn.id
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ServiceDeskRow(Base):
+    """State of the mock service-business system (customers, bookings), per company."""
+
+    __tablename__ = "service_desks"
+    company_id: Mapped[str] = mapped_column(ForeignKey("companies.id"), primary_key=True)
+    state: Mapped[dict] = mapped_column(JSON, default=dict)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 # --- engine and sessions --------------------------------------------------------
 
 class Database:

@@ -119,10 +119,32 @@ Live mode uses Google Cloud for speech and Twilio for phone calls. Until both ar
 
 Every webhook and media-stream connection is checked against Twilio's signature. Keys and tokens are read only on the server; they never reach the browser, logs or exports.
 
+## 6. Receptionist mode (English phone receptionist on Retell AI)
+
+Receptionist mode answers calls for a service business in English. Retell AI carries the call and the voice. Tumi stays the system of record: Retell asks Tumi before it names a customer, offers a visit time, books, or hands a call to staff, and each request appears in the call's gateway timeline. The demo business is a plumbing and heating company with made-up customers ("Mock data").
+
+In Mock mode the server also creates **Northside Plumbing & Heating (Demo)**. Sign in as `admin@northside.test` with the same demo password printed at start-up.
+
+1. Create a Retell AI account and copy its API key.
+2. Set `RETELL_API_KEY`, and `TUMI_PUBLIC_URL` to this server's public HTTPS address. Restart.
+3. Run `python -m tumi.receptionist.tools --base-url https://your-host`. It prints the webhook URL, the six custom functions and the agent prompt.
+4. In Retell, create an agent, paste the prompt, add each custom function (leave "Payload: args only" off), and set the agent's webhook URL. Turn on the `transcript_updated` event if you want transcripts to appear in Tumi while the call is still running.
+5. Buy a number in Retell, attach the agent, and add the same number in Tumi under **Settings › Phone numbers** of the company that owns it.
+6. For Retell's in-browser test calls, which have no phone number, set `TUMI_RETELL_DEFAULT_COMPANY` to the company's name.
+
+What it does: recognises returning callers by phone number, rates the problem as emergency, urgent or routine with fixed rules, gives safety instructions for gas, electrical and flooding emergencies and sends those calls to the handover queue, offers two-hour visit windows, books a visit, logs callback requests, and stores the transcript and Retell's call summary. Every request from Retell is checked against Retell's signature.
+
+Not done yet in this mode:
+- The web app still uses the solar words: a booked visit or callback request shows under **Tickets** as a "Fault", and Promises, Rules and Conversation do not apply.
+- Staff can claim a call once Tumi has handed it over, but cannot pull a live call away from the agent. The phone transfer itself is done by Retell (add its transfer tool with your staff number).
+- The service desk is a mock. There is no adapter for a real field-service or CRM system yet, and no GoHighLevel sync.
+- It has **not** been run against a real Retell account. The request and signature formats follow Retell's documentation and its Python SDK, and are covered by tests.
+- The safety wording is written for the United States. Review it for any other country.
+
 ## 4. Tests
 
 ```powershell
-cd backend;  .\.venv\Scripts\python.exe -m pytest -q      # 125 tests
+cd backend;  .\.venv\Scripts\python.exe -m pytest -q      # 155 tests
 cd frontend; npm test                                      # 27 component tests
 cd frontend; npx tsc -b --noEmit                           # type check
 ```

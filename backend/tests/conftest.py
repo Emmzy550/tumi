@@ -13,6 +13,8 @@ os.environ["TUMI_PBKDF2_ITERATIONS"] = "1000"  # fast hashing in tests only
 os.environ.pop("TWILIO_ACCOUNT_SID", None)
 os.environ.pop("TWILIO_AUTH_TOKEN", None)
 os.environ.pop("GOOGLE_APPLICATION_CREDENTIALS", None)
+os.environ.pop("RETELL_API_KEY", None)
+os.environ.pop("TUMI_RETELL_DEFAULT_COMPANY", None)
 
 TODAY = date(2026, 11, 20)  # a Friday
 

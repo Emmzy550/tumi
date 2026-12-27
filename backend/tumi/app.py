@@ -18,8 +18,8 @@ from .calls import CallManager, purge_expired_recordings
 from .config import Settings, load_settings
 from .db import Database
 from .hub import Hub
-from .seed import ensure_mock_demo_admin, print_demo_admin
-from .api import calls_routes, content_routes, core_routes, twilio_routes, work_routes
+from .seed import ensure_mock_demo_admin, ensure_receptionist_demo, print_demo_admin
+from .api import calls_routes, content_routes, core_routes, retell_routes, twilio_routes, work_routes
 from .api.deps import AppState
 
 PURGE_EVERY_S = 6 * 3600
@@ -42,7 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             purge_expired_recordings(db)
             demo = ensure_mock_demo_admin(db, settings)  # Mock mode only; None in Live mode
             if demo is not None:
-                print_demo_admin(*demo)
+                print_demo_admin(*demo, ensure_receptionist_demo(db, settings, demo[1]))
         finally:
             db.close()
 
@@ -76,7 +76,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         elif path.startswith("/assets/"):
             # Build files have a content hash in their name, so they never change.
             response.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable")
-        elif not path.startswith("/twilio/"):
+        elif not path.startswith(("/twilio/", "/retell/")):
             # The page itself must be re-checked every time, or browsers keep showing an old build.
             response.headers.setdefault("Cache-Control", "no-cache")
         return response
@@ -86,7 +86,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # Never echo internals (which could include configuration) to the browser.
         return JSONResponse({"detail": "Something went wrong on the server. Nothing was changed."}, status_code=500)
 
-    for module in (core_routes, calls_routes, work_routes, content_routes, twilio_routes):
+    for module in (core_routes, calls_routes, work_routes, content_routes, twilio_routes, retell_routes):
         app.include_router(module.router)
 
     @app.get("/api/health")
@@ -100,7 +100,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
         @app.get("/{path:path}", include_in_schema=False)
         def spa(path: str):
-            if path.startswith(("api/", "twilio/")):
+            if path.startswith(("api/", "twilio/", "retell/")):
                 return JSONResponse({"detail": "Not found."}, status_code=404)
             candidate = (dist / path).resolve()
             if path and candidate.is_file() and Path(dist).resolve() in candidate.parents:

@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from ..auth import can, roles_for, user_for_token
 from ..calls import LUSAKA, CallNotRunning, CallStateError, lusaka_today, reconcile_promises, record_audit
 from ..crm import CRMError, MockCRM
-from ..db import AuditEvent, Call, PromiseToPay, Recording, Ticket, Turn, User
+from ..db import AuditEvent, Call, PromiseToPay, Recording, RetellCall, Ticket, Turn, User
 from ..dialogue import STEPS
 from ..prompts import LANGUAGES
 from ..serialize import audit_dict, call_summary, iso, promise_dict, recording_dict, ticket_dict, turn_dict
@@ -140,7 +140,13 @@ async def take_over(call_id: str, request: Request, user: User = Depends(current
         raise HTTPException(status_code=403, detail={"message": "You don't have access to this action.",
                                                      "roles": roles_for(needed)})
     company = company_of(db, user)
-    if call.channel == "phone":
+    on_retell = db.scalar(select(RetellCall.call_id).where(RetellCall.call_id == call.id)) is not None
+    if on_retell:
+        # Receptionist calls are carried by Retell, which transfers the caller itself when Tumi
+        # hands over. Staff claim the call here; pulling a live call away from the agent is not built yet.
+        if call.status == "active":
+            raise HTTPException(status_code=409, detail="This call is still with Tumi. It can be taken once Tumi hands it over.")
+    elif call.channel == "phone":
         if not st.settings.twilio_configured:
             raise HTTPException(status_code=409, detail="Twilio is not connected, so the call can't be transferred.")
         if not company.staff_transfer_number:
